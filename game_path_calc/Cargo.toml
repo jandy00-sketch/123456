@@ -1,6 +1,27 @@
 [package]
 name = "game_path_calc"
-version = "0.1.0"
+version = "0.2.0"
+rust-version = "1.95"
 edition = "2024"
 
+# 명령줄 버전
+[[bin]]
+name = "game_path_calc"
+path = "src/main.rs"
+
+# 창(GUI) 버전
+[[bin]]
+name = "game_path_calc_gui"
+path = "src/gui.rs"
+
 [dependencies]
+eframe = { version = "0.38.0", default-features = false, features = [
+    "default_fonts",
+    "glow",
+    "x11",
+    "wayland",
+    "clipboard",
+] }
+
+[profile.release]
+strip = true
